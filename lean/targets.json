@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-142310-F099-MandalMannaDQDilworthBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every connected $\\mathcal{C}$-graph $G$, every eigenvalue $\\theta$ of $D^{Q}(G)$ that is not a local block eigenvalue has $\\operatorname{mult}(\\theta)\\leq\\nabla(G)$.",
+          "title": "Mandal–Manna Conjecture 10.10 on the Dilworth bound for non-local distance signless Laplacian eigenvalues",
+          "value": "The conjecture asks whether the width of the vicinal preorder bounds the repetitions that remain in the distance signless Laplacian spectrum after excluding all local block eigenvalues."
+        },
+        "zh": {
+          "statement": "对每个连通的 $\\mathcal{C}$-图 $G$，$D^{Q}(G)$ 的每个处在局部块特征值集合之外的特征值 $\\theta$ 都满足 $\\operatorname{mult}(\\theta)\\leq\\nabla(G)$。",
+          "title": "距离无符号拉普拉斯非局部特征值重数的 Dilworth 上界（Mandal–Manna 猜想 10.10）",
+          "value": "猜想考察排除所有局部块特征值后，距离无符号拉普拉斯特征值的代数重数能否由邻域预序的宽度控制。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Santanu Mandal",
+          "Pallabi Manna"
+        ],
+        "locator": "§10.1, Conjecture 10.10, printed p. 21. The prove-or-refute clause of Open Problem 14.6 on printed p. 23 names the same conjecture.",
+        "path": "README.md",
+        "prior_credit": "Manna, Mandal and Tura attribute Conjecture 10.10 to Santanu Mandal and Pallabi Manna in reference [49]. TrureTuring (The Omega Institute) supplies the refutation in MandalMannaDQDilworthRefutation.result at 1161e97e2525bf5f234321685d4420c8c52f30a4. Its eight singleton creation blocks give a non-local eigenvalue 8 with algebraic multiplicity at least 2 and Dilworth number 1.",
+        "revision": "0384f3b42df6a41b1efc10d8975de93c9748893f",
+        "sha256": "2e505a47b2b2b57a6df4d0528840bd44d096803758ba818be032ab05a3415ac7"
+      },
+      "state": "preparing",
+      "target_digest": "fba609326d567772264f437937bc751a8a0ecf76a28e0dea0e3934d32f00ebaf"
+    }
+  }
 }
