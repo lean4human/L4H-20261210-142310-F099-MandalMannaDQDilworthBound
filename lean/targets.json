@@ -24,6 +24,30 @@
           "value": "猜想考察排除所有局部块特征值后，距离无符号拉普拉斯特征值的代数重数能否由邻域预序的宽度控制。"
         }
       },
+      "review": {
+        "boundary_cases": "A single block is edgeless and connected exactly when it has one vertex. In that case there are no local exceptions, the matrix is zero of size one, and the algebraic multiplicity of zero and the Dilworth number are both one. Any singleton block contributes zero local modes.",
+        "correspondence": {
+          "conclusion": "The algebraic multiplicity of the chosen eigenvalue is at most the minimum number of vicinal chains covering the graph. The frozen target stores the conjectured inequality in its original direction.",
+          "correspondence": "The vertex sums and graph complements realize the source recursion. Matrix.toLin’ gives the eigenvalue predicate, characteristic-polynomial rootMultiplicity counts algebraic multiplicity, and vertex-to-chain assignments compute the Dilworth number.",
+          "definitions": "Definition 2.3 gives the recursive complement of a disjoint union with a clique. Section 2 gives the signless distance matrix and transmission, Proposition 10.4 and Theorem 10.5 give the block factors for even length, and §6.1 gives the vicinal preorder and Dilworth number.",
+          "hypotheses": "The creation list is nonempty and every block has positive size. The resulting finite simple graph is connected. The chosen number is a real eigenvalue of its distance signless Laplacian and lies outside the numerical set of local block values.",
+          "reviewer": "site-review-DsDlKKv5J-GORYu2ROeSKnyCAIcAT_a7V0AeNewOqJY",
+          "scope": "The target covers all connected creation sequences, including odd length and the one-vertex graph. Theorem 10.5 describes the even-length special case of the local block rule. The four other tasks in Open Problem 14.6 have separate scope.",
+          "source_statement": "Conjecture 10.10 in §10.1, printed p. 21, asserts a universal upper bound on the multiplicity of every non-local block eigenvalue of the distance signless Laplacian of a connected C-graph. The third clause of Open Problem 14.6, p. 23, asks whether this same bound holds."
+        },
+        "dependencies": "The source definitions come from §§2 and 6.1 and the local-plus-quotient description from §10.1. The frozen file imports Mathlib, and the separate proof citation uses the fixed TrureTuring refutation.",
+        "domains": "Positive finite lists of natural block sizes encode the finite simple graphs in Definition 2.3. The distance signless Laplacian is real symmetric, so quantification over real eigenvalues covers its whole spectrum.",
+        "evidence": {
+          "audit_sha256": "b5f083a00929d242a22ada714ed961b39e3e4c75694fa426f09d823ff79dda10",
+          "owner_pull_request": 1,
+          "proposal_sha256": "90ffba0f6ddf5a870c52552288925436ba73732735eecd6c3e276ebe92bcbc24"
+        },
+        "nonvacuity": "The connected single-vertex case supplies an admissible eigenvalue zero. Example 10.9 also gives a repeated non-local eigenvalue, with multiplicity two and Dilworth number two.",
+        "preparer": "site-publication-0384f3b42df6a41b1efc10d8975de93c9748893f",
+        "reviewer": "site-review-DsDlKKv5J-GORYu2ROeSKnyCAIcAT_a7V0AeNewOqJY",
+        "source_sha256": "2e505a47b2b2b57a6df4d0528840bd44d096803758ba818be032ab05a3415ac7",
+        "target_digest": "fba609326d567772264f437937bc751a8a0ecf76a28e0dea0e3934d32f00ebaf"
+      },
       "source": {
         "authors": [
           "Santanu Mandal",
@@ -35,7 +59,7 @@
         "revision": "0384f3b42df6a41b1efc10d8975de93c9748893f",
         "sha256": "2e505a47b2b2b57a6df4d0528840bd44d096803758ba818be032ab05a3415ac7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fba609326d567772264f437937bc751a8a0ecf76a28e0dea0e3934d32f00ebaf"
     }
   }
