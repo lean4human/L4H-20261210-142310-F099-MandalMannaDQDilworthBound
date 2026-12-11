@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty stage implements the recursive base. At length one the graph is edgeless and connected exactly for size one. For two or more blocks the final complement gives all old-to-new edges.",
+      "clause": "creation-and-connectedness",
+      "conclusion": "This clause fixes the graph domain for the multiplicity inequality. Graph isomorphism preserves distances, eigenvalues with multiplicity, creation-block local values under transported blocks, and vicinal width.",
+      "definitions": "Fin a is the new block of size a and sum gives the disjoint union. The complement operation produces the next graph and reversal presents the blocks in the source order.",
+      "dependencies": "Definition 2.3 in §2 provides the source recurrence. Vertices, reverseCGraph and cGraph use Mathlib finite types, graph sum and graph complement.",
+      "hypotheses": "The target requires positive list length, every block size strictly positive, and Connected on the final graph. These are the source size and connectedness conditions.",
+      "nonvacuity": "The size list [1] produces a connected graph. The list [1, 1] produces a connected edge, so connectedness also permits a multi-block graph.",
+      "quantifiers": "The target quantifies over every list of sizes and tests positivity at every valid index. Both parities of the list length occur in the graph domain.",
+      "scope_and_credit": "Definition 2.3 distinguishes C-graphs from their even-length subclass. Conjecture 10.10 by Mandal and Manna quantifies over the connected C-graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The term for v equal to u is zero, so the sum can range over all vertices. For a connected single vertex the matrix has one zero entry.",
+      "clause": "distance-signless-laplacian",
+      "conclusion": "The matrix uses addition of the transmission diagonal and the distance matrix, as specified for the distance signless Laplacian in §2.",
+      "definitions": "Mathlib SimpleGraph.dist supplies the graph distance. Matrix.diagonal holds the sums of distances and Matrix.of places each distance at its vertex-pair index.",
+      "dependencies": "This uses the §2 distance-matrix definitions, the native Mathlib graph metric, finite sums, coercion to real numbers and matrix diagonal construction.",
+      "hypotheses": "The target only applies the matrix to a connected graph on a finite vertex type. The graph is simple and undirected by the type SimpleGraph.",
+      "nonvacuity": "The connected single-vertex graph has eigenvalue zero. A connected two-vertex edge has off-diagonal distance one and transmission one at each vertex.",
+      "quantifiers": "For each vertex u, the transmission sums distances over all vertices v. Both rows and columns of the real matrix range over the same finite vertex type.",
+      "scope_and_credit": "Section 2 fixes the matrix convention used in the survey by Manna, Mandal and Tura and in the statement of Conjecture 10.10.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singletons have no nonzero block-supported vectors of coordinate sum zero, so they contribute no local values. A connected one-block graph therefore has an empty local set.",
+      "clause": "local-block-exclusion",
+      "conclusion": "Every eligible block contributes its transmission minus its internal distance. Exclusion applies to the numerical value even if that value also occurs in the quotient spectrum.",
+      "definitions": "A block starts independent and is complemented once at each subsequent step. Odd m−i makes the block a clique with internal distance one. Even m−i gives internal distance two for distinct vertices of a connected multi-block graph.",
+      "dependencies": "Proposition 10.4 and Theorem 10.5 give the even-length rule. The single complement at each step in Definition 2.3 gives the parity reversal at odd length. The final cross-block join ensures all distances are at most two.",
+      "hypotheses": "Block vertices have the same transmission by permutation symmetry. The Lean test uses the one-based i.val + 1 and compares its parity with the length to implement the parity of m−i.",
+      "nonvacuity": "Example 10.9 explicitly supplies an eigenvalue outside the local block set. The pinned eight-block example has all singleton blocks, so its local set is empty.",
+      "quantifiers": "Membership in the local set asks for some valid block of size at least two and a vertex in that block. The target requires the chosen eigenvalue to avoid the entire set.",
+      "scope_and_credit": "The source calls these local block eigenvalues. The chosen partition is by creation block, which also accounts for examples with distinct blocks in one larger twin class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Multiplicity includes repeated non-local eigenvalues. If the spectrum has a value shared by a local factor and the quotient, the local exclusion removes the value from the bound.",
+      "clause": "eigenvalue-and-multiplicity",
+      "conclusion": "The counted integer is the root multiplicity in the full characteristic polynomial. At a non-local value all local factors are nonzero, so the quotient factor has that same root multiplicity.",
+      "definitions": "Matrix.toLin’ represents the matrix as an endomorphism. Its eigenvalues are those of the real symmetric matrix, and rootMultiplicity on Matrix.charpoly counts the algebraic multiplicity.",
+      "dependencies": "Theorem 10.5 gives the even-length characteristic polynomial factorization. For either parity the blocks are permutation-invariant, giving the block-constant quotient and the block-supported zero-sum subspaces.",
+      "hypotheses": "A spectrum value must be an actual eigenvalue and must avoid every local numerical value. Both premises occur explicitly in wishpool_target_prop.",
+      "nonvacuity": "The source gives theta equal to eight in Example 10.9 with algebraic multiplicity two outside the local set. This checks that the conjecture has content for repeated eigenvalues.",
+      "quantifiers": "The target quantifies over all real theta and requires HasEigenvalue for the linear map of the distance signless Laplacian before testing the bound.",
+      "scope_and_credit": "The spectrum and factorization are those discussed in §10.1. The claimed comparison with the Dilworth number is the distinct assertion labeled Conjecture 10.10.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Unused labels allow a cover by at most k chains. On a nonempty vertex type a zero-label assignment is impossible, so the minimum is positive and finite.",
+      "clause": "vicinal-dilworth-number",
+      "conclusion": "The attainable finite chain counts have a least value. Their infimum in extended naturals equals that value and expresses the chain-cover definition of the Dilworth number.",
+      "definitions": "The containment uses the open neighborhood of u and the closed neighborhood of v. The latter is formed by inserting v into its open neighborhood.",
+      "dependencies": "Section 6.1 supplies the vicinal preorder and chain-cover definition. Lean uses neighborSet, finite labels, the natural-number embedding and sInf.",
+      "hypotheses": "Graph finiteness gives a finite cover by singleton chains. A cover with overlaps also admits a labeling by choosing one covering chain for each vertex.",
+      "nonvacuity": "Assigning a distinct label to each vertex always produces a finite cover. On the one-vertex graph the minimum is exactly one.",
+      "quantifiers": "The size minimum ranges over natural numbers k. A chain assignment labels all vertices and requires every pair with the same label to be comparable.",
+      "scope_and_credit": "The conjecture uses the Dilworth number with the convention stated in §6.1. The minimum-chain form directly implements that convention, including equivalent vertices of the preorder.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The statement covers both length parities including the connected single-vertex case. The local-value set is empty when all blocks are singletons.",
+      "clause": "universal-bound",
+      "conclusion": "The inequality states that the algebraic multiplicity is at most the Dilworth number. The order-preserving coercion of the finite multiplicity makes both sides extended naturals.",
+      "definitions": "Creation lists represent the graphs, distanceSignless represents the matrix, multiplicity counts the root multiplicity, and dilworthNumber counts the minimum vicinal chain cover.",
+      "dependencies": "The frozen target rests on Mathlib and its declared graph and spectral definitions. The upstream claim uses the same mathematical objects on even lengths only, which suffices for an imported refutation.",
+      "hypotheses": "Positive length and positive block sizes encode Definition 2.3. Connectedness, HasEigenvalue and complete local-value exclusion carry the remaining source premises.",
+      "nonvacuity": "Example 10.9 supplies a non-local repeated eigenvalue meeting the bound. The pinned refutation supplies a separate admissible example violating the bound.",
+      "quantifiers": "The order is universal over the connected C-graph and then universal over every real eigenvalue subject to the local exclusion.",
+      "scope_and_credit": "Conjecture 10.10 is attributed to Santanu Mandal and Pallabi Manna. Its restatement in Open Problem 14.6 is the same problem. The fixed refutation is credited to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "90ffba0f6ddf5a870c52552288925436ba73732735eecd6c3e276ebe92bcbc24",
+  "repository": "lean4human/L4H-20261210-142310-F099-MandalMannaDQDilworthBound",
+  "reviewer_operation": "site-review-DsDlKKv5J-GORYu2ROeSKnyCAIcAT_a7V0AeNewOqJY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses account for all quantifiers, domain restrictions, definitions and the direction of the bound in Conjecture 10.10 on printed page 21. The prove-or-refute clause of Open Problem 14.6 on page 23 repeats this proposition. Its four other requests concern the cotree value of the second eigenvalue, a sharper upper bound for that eigenvalue, the signless distance quotient determinant and the ordinary distance quotient theory. Definition 2.3 includes both block-count parities, and the local rule extends Theorem 10.5 to both by the creation-step complements. The survey attributes the conjecture to Mandal and Manna and supplies a sharp example. The separate pinned TrureTuring refutation leaves the scope and direction of the source registration intact.",
+  "source_digest": "2e505a47b2b2b57a6df4d0528840bd44d096803758ba818be032ab05a3415ac7",
+  "target_id": "proposition"
+}
