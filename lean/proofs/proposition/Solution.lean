@@ -86,8 +86,19 @@ private theorem target_implies_claim (hTarget : wishpool_target_prop) :
   have hOutside : theta ∉ MannaMandalTuraDQDilworth.localExceptions alpha := by
     intro hLocal
     apply hNonlocal
-    simpa only [MannaMandalTuraDQDilworth.localExceptions, Set.mem_setOf_eq, if_pos hEven]
-      using hLocal
+    -- Expose the frozen vertex, index, and graph in the membership goal.
+    change ∃ i : Fin alpha.length, 2 ≤ alpha[i] ∧
+      ∃ v : MannaMandalTuraDQDilworth.Vertices alpha.reverse,
+        MannaMandalTuraDQDilworth.blockIndex alpha.reverse v = i.val + 1 ∧
+          ((Odd (i.val + 1) ∧
+              theta = MannaMandalTuraDQDilworth.transmission
+                (MannaMandalTuraDQDilworth.cGraph alpha) v - 1) ∨
+           (Even (i.val + 1) ∧
+              theta = MannaMandalTuraDQDilworth.transmission
+                (MannaMandalTuraDQDilworth.cGraph alpha) v - 2))
+    simp only [MannaMandalTuraDQDilworth.localExceptions, Set.mem_setOf_eq, if_pos hEven]
+      at hLocal
+    exact hLocal
   exact hTarget alpha hNonempty hPositive hConnected theta hEigen hOutside
 
 theorem wishpool_disproof : ¬ wishpool_target_prop := by
